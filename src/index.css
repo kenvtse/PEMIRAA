@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #0C2238;
+  --color-navy: #0B3A66;
+  --color-brand: #0B73BD;
+  --color-brand-dark: #095C98;
+  --color-leaf: #00903C;
+  --color-gold: #F0B400;
+  --color-sky: #6CC0F0;
+  --color-surface: #F1F8FD;
+  --color-line: #D9E8F4;
+  --color-muted: #52687D;
+
+  --animate-fade-up: fade-up .45s cubic-bezier(.22,1,.36,1) both;
+  --animate-fade-in: fade-in .3s ease-out both;
+  --animate-pop: pop .35s cubic-bezier(.34,1.56,.64,1) both;
+  --animate-shake: shake .4s ease-in-out;
+  --animate-sheet: sheet .35s cubic-bezier(.22,1,.36,1) both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.85); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+  @keyframes drift {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(30px,24px,0) scale(1.12); }
+  }
+  @keyframes sheet {
+    from { opacity: 0; transform: translateY(24px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Mobile: 16px inputs prevent iOS zoom-on-focus */
+  input, select, textarea { font-size: 16px; }
+  @media (min-width: 640px) {
+    input, select, textarea { font-size: 14px; }
+  }
+  button, [role="button"] { touch-action: manipulation; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-slate-400 transition-all;
+    @apply focus:outline-hidden focus:border-brand focus:ring-4 focus:ring-brand/15;
+  }
+  .btn-primary {
+    @apply relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white;
+    @apply shadow-lg shadow-brand/25 transition-all duration-200 cursor-pointer;
+    @apply hover:bg-brand-dark hover:shadow-xl hover:-translate-y-px active:translate-y-0 active:scale-[.98] disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform .7s ease;
+    pointer-events: none;
+  }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  .btn-ghost {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-navy;
+    @apply transition-all duration-200 cursor-pointer hover:bg-surface hover:border-brand/30 active:scale-[.98];
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-sm;
+  }
+}
+
+/* Kartu/KPI muncul berurutan */
+.stagger > * { animation: fade-up .5s cubic-bezier(.22,1,.36,1) both; }
+.stagger > *:nth-child(1) { animation-delay: .04s; }
+.stagger > *:nth-child(2) { animation-delay: .1s; }
+.stagger > *:nth-child(3) { animation-delay: .16s; }
+.stagger > *:nth-child(4) { animation-delay: .22s; }
+.stagger > *:nth-child(5) { animation-delay: .28s; }
+.stagger > *:nth-child(6) { animation-delay: .34s; }
+
+/* Aksen tiga warna logo (biru - hijau - emas) */
+.logo-accent { background: linear-gradient(90deg, #6CC0F0 0%, #0B73BD 35%, #00903C 70%, #F0B400 100%); }
+
+/* Staff dashboards: soft entrance for any block marked .reveal */
+.reveal { animation: fade-up .45s cubic-bezier(.22,1,.36,1) both; }
+.reveal-delay-1 { animation-delay: .05s; }
+.reveal-delay-2 { animation-delay: .1s; }
+.reveal-delay-3 { animation-delay: .15s; }
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

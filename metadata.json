@@ -1,0 +1,6 @@
+{
+  "name": "PEMIRA POLMED 2026 - Pemilihan Raya Mahasiswa",
+  "description": "Platform pemilihan raya ketua dan wakil ketua organisasi mahasiswa Politeknik Negeri Medan 2026 secara digital, transparan, dan terpercaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,3 @@
+{ "name": "pemira-db-tests", "private": true, "type": "module",
+  "scripts": { "test": "node run_tests.mjs" },
+  "dependencies": { "@electric-sql/pglite": "^0.3.0" } }
